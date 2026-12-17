@@ -1,16 +1,9 @@
-# Visual Studio / .NET
-.vs/
 **/bin/
 **/obj/
+.vs/
+**/Data/
+**/Transakcije/
 *.user
 *.suo
-**/TestResults/
-
-# Radni podaci i rezervne kopije
-**/Data/
-**/Backups/
-**/Transakcije/
-**/Exports/
 *.bak
 *.tmp
-*.zip

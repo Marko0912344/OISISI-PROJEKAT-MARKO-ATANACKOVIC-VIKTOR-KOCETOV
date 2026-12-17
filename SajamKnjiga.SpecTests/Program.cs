@@ -259,6 +259,23 @@ try
             .Any(v=>v.AutorId==1 && v.KnjigaId==2),
         "Zabranjena izmena nije uklonila poslednju vezu");
 
+    // PDF 8.24–8.25: uklanjanje poslednjeg autora sa obicne knjige i ponovna dodela.
+    var testBook = new Knjiga
+    {
+        ISBN = "9780306406157", Naziv = "KT2 test", Zanr = "Test", GodinaIzdanja = 2024,
+        Cena = 100m, BrojStrana = 50
+    };
+    unos.DodajKnjigu(testBook, 1, new[] { 1, 2 });
+    var links = new AutorKnjigaService();
+    Check(links.UcitajPovezanePodatke().Knjige.Single(k => k.Id == testBook.Id).Autori.Count == 2,
+        "KT2 - knjiga moze imati dva autora");
+    Check(vezePravila.UkloniAutoraSaKnjige(1, testBook.Id), "KT2 - ukloni prvog autora");
+    Check(vezePravila.UkloniAutoraSaKnjige(2, testBook.Id), "KT2 - ukloni poslednjeg autora");
+    Check(links.UcitajPovezanePodatke().Knjige.Single(k => k.Id == testBook.Id).Autori.Count == 0,
+        "KT2 - knjiga bez autora ostaje u sistemu");
+    Check(links.DodajAutoraNaKnjigu(2, testBook.Id), "KT2 - ponovna dodela autora");
+    Check(!links.DodajAutoraNaKnjigu(2, testBook.Id), "KT2 - zabrana duplirane veze");
+
     Console.WriteLine($"USPEH: svih {broj} specifikacionih provera proslo.");
 }
 catch (Exception ex)
