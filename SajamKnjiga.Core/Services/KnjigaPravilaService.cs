@@ -96,7 +96,7 @@ namespace SajamKnjiga.Core.Services
         }
 
         // Uklanja vezu autora i knjige bez brisanja ijednog entiteta.
-        // Knjiga mora zadrzati barem jednog autora.
+        // PDF 8.25 dozvoljava privremeno praznu listu autora.
         public bool UkloniAutoraSaKnjige(int autorId, int knjigaId)
         {
             if (_autori.PronadjiPoId(autorId) == null)
@@ -115,13 +115,6 @@ namespace SajamKnjiga.Core.Services
             if (brojVeza > 1)
                 throw new InvalidOperationException(
                     "Otkrivene su duplirane veze autor-knjiga.");
-
-            int ostalihAutora = veze
-                .Where(v => v.KnjigaId == knjigaId &&
-                    v.AutorId != autorId)
-                .Select(v => v.AutorId)
-                .Distinct()
-                .Count();
 
             // Sekcija 8.25 dozvoljava da polje Autor privremeno bude prazno.
             // Ostaje zabrana ako bi time sef izdavaca ostao bez knjige.
