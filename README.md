@@ -24,8 +24,5 @@ Radni XML se nalazi u `Data` pored izvršne datoteke. WPF, Console i testni proj
 
 - Viktor Kočetov (Student 2, VikiK412): priprema i integracija Core dorada, WPF osnove, glavnog prozora, toolbar-a, tabela, pretrage, upita i operacija nad vezama; pokretanje i provera WPF verzije.
 - Marko Atanacković (Student 1, Marko0912344): integracija pripremljenih formi, detalja entiteta i upravljanja izdavačima (PR #2), uključivanje WPF projekta u soluciju (PR #3).
-- Zajednički: priprema za odbranu i integracija sistema. U pripremi koda, paketa i dokumentacije korišćena je asistencija ChatGPT-a. Navedene Git aktivnosti opisuju integraciju, a ne isključivo autorstvo svih pojedinačnih implementacija.
-
-## Kontrola pre predaje
-
-Proveriti svih 32 funkcionalnosti iz specifikacije, posebno 8.5–8.11 za KT2. Pokrenuti Build, oba testna projekta i ručne WPF scenarije na Windowsu. 
+- Zajednički: priprema za odbranu i integracija sistema.
+ 
