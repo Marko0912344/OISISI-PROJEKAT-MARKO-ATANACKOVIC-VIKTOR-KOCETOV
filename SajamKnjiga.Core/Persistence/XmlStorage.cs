@@ -30,7 +30,7 @@ namespace SajamKnjiga.Core.Persistence
 
             Directory.CreateDirectory(dataFolder);
 
-            _filePath = Path.Combine(dataFolder, fileName);
+            _filePath = dataFolder + Path.DirectorySeparatorChar + fileName;
         }
 
         public string Putanja => _filePath;
